@@ -16,6 +16,8 @@
     --hl-accent: #ff6b35;
     --hl-glow: rgba(255,107,53,0.15);
     --hl-dim: rgba(255,107,53,0.05);
+  --lab-accent: #a78bfa;
+  --lab-dim: rgba(167,139,250,0.06);
     --text-primary: #eeeef4;
     --text-secondary: #8888aa;
     --text-dim: #44445a;
@@ -64,6 +66,17 @@
   .section-title { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; letter-spacing: -0.5px; }
   .sl .section-title { color: var(--sl-accent); }
   .hl .section-title { color: var(--hl-accent); }
+  .section.lab { grid-column: 1 / -1; }
+  .lab .section-header { background: var(--lab-dim); border-bottom: 1px solid rgba(167,139,250,0.14); }
+  .lab .badge { background: rgba(167,139,250,0.12); color: var(--lab-accent); border: 1px solid rgba(167,139,250,0.24); }
+  .lab .badge-dot { background: var(--lab-accent); box-shadow: 0 0 8px var(--lab-accent); }
+  .lab .section-title { color: var(--lab-accent); }
+  .lab .links { display: grid; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 700px) { .lab .links { grid-template-columns: 1fr; } }
+  .lab .link-card { background: rgba(167,139,250,0.05); border-color: rgba(167,139,250,0.10); color: var(--text-primary); }
+  .lab .link-card:hover { background: rgba(167,139,250,0.12); border-color: rgba(167,139,250,0.32); transform: translateX(4px); box-shadow: 0 0 20px rgba(167,139,250,0.10); }
+  .lab .link-card:hover .link-arrow { color: var(--lab-accent); }
+  .lab-group { grid-column: 1 / -1; font-size: 10px; letter-spacing: 2px; color: var(--text-dim); text-transform: uppercase; padding: 6px 4px 0; }
   .section-desc { margin-top: 6px; font-size: 11px; color: var(--text-dim); letter-spacing: 1px; }
   .links { padding: 20px 20px; display: flex; flex-direction: column; gap: 8px; }
   .link-card { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-radius: 10px; text-decoration: none; border: 1px solid transparent; transition: all 0.25s ease; position: relative; overflow: hidden; cursor: pointer; }
@@ -505,22 +518,36 @@ nav{
         </div>
         <span class="link-arrow">→</span>
       </a>
-      <a class="link-card" href="vector_lab.html">
+    </div>
+  </div>
+  <!-- Class Labs Section -->
+  <div class="section lab">
+    <div class="section-header">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        Class Labs
+      </div>
+      <div class="section-title">LAB</div>
+      <div class="section-desc">수업 활동 · 수행평가용 서브 사이트</div>
+    </div>
+    <div class="links">
+      <div class="lab-group">Vectors · 벡터 수행평가</div>
+      <a class="link-card" href="vector_lab_ko.html">
         <div class="link-left">
-          <span class="link-num">11</span>
+          <span class="link-num">01</span>
           <div class="link-info">
-            <div class="link-name">Mini World Vector Lab: Scalar &amp; Vector Products</div>
-            <div class="link-url">vector_lab.html</div>
+            <div class="link-name">미니 월드 벡터 랩 (한글판)</div>
+            <div class="link-url">vector_lab_ko.html</div>
           </div>
         </div>
         <span class="link-arrow">→</span>
       </a>
-      <a class="link-card" href="vector_lab_ko.html">
+      <a class="link-card" href="vector_lab.html">
         <div class="link-left">
-          <span class="link-num">12</span>
+          <span class="link-num">02</span>
           <div class="link-info">
-            <div class="link-name">Mini World Vector Lab (Korean Edition)</div>
-            <div class="link-url">vector_lab_ko.html</div>
+            <div class="link-name">Mini World Vector Lab (English)</div>
+            <div class="link-url">vector_lab.html</div>
           </div>
         </div>
         <span class="link-arrow">→</span>
