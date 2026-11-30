@@ -266,6 +266,7 @@ const FIELDS=[
  {k:'lr',q:'Left or right of P?',type:'sel',opts:['left','right','straight']},
  {k:'vis',q:'Is the centre inside the field of view?',type:'sel',opts:['yes','no']}];
 
+function wrongMsg(raw,tv,why){const f=x=>LBL[x]!==undefined?LBL[x]:(isFinite(+x)?String(r(+x,2)):String(x));const d=isFinite(+raw)&&isFinite(+tv)&&LBL[tv]===undefined?` (off by ${(+raw-tv)>0?'+':''}${r(+raw-tv,2)})`:'';return`Wrong · you wrote ${f(raw)}, the correct value is ${f(tv)}${d}. Why: ${why}`}
 function diagnose(k,val,T,P){const W=S.world,[a,c]=W.f,[px,py]=W.P,b=S.world.B[S.sel];const near=(x,y,t=0.02)=>Math.abs(x-y)<=t;
  const pv=[+P.vx,+P.vy];
  if(k=='vx'||k=='vy'){const rev=k=='vx'?px-b.x:py-b.y,sw=k=='vx'?T.vy:T.vx;
@@ -312,7 +313,7 @@ function check(){const b=S.world.B[S.sel];if(!b)return;const T=truth(b),p=S.pred
  FIELDS.forEach(F=>{const raw=p[F.k];const el=$('fb_'+F.k);
   if(raw===undefined||raw===''){el.className='fb bad';el.textContent='Enter a prediction first.';all=false;return}
   let ok;if(F.type=='num'){const val=+raw;const tv=T[F.k];ok=isFinite(val)&&Math.abs(val-tv)<=F.tol+1e-9}else ok=raw==T[F.k];
-  let hint='';if(!ok){all=false;S.hints[key][F.k]=(S.hints[key][F.k]||0)+1;hint=diagnose(F.k,+raw,T,p);if(S.hints[key][F.k]>=3)hint+=' Step: '+stepHint(F.k,T)}
+  let hint='';if(!ok){all=false;S.hints[key][F.k]=(S.hints[key][F.k]||0)+1;hint=diagnose(F.k,+raw,T,p);if(S.hints[key][F.k]>=3)hint+=' Step: '+stepHint(F.k,T);hint=wrongMsg(raw,T[F.k],hint)}
   el.className='fb '+(ok?'ok':'bad');el.textContent=ok?'Correct':hint;
   S.log.push({n:S.log.length+1,b:b.n,item:F.q,you:raw,res:ok?'correct':'wrong',hint:ok?'':hint,world:`P(${S.world.P}) f(${S.world.f}) FOV ${S.world.fov}`})});
  S.nchecks=(S.nchecks||0)+1;if(all)S.verified[S.sel]=true;save();renderPred();
@@ -455,13 +456,13 @@ const wtxt=()=>`P(${S.world.P}) f(${S.world.f}${S.ext&&S.world.c?','+S.world.c:'
 function checkAx(){const C=cam();let all=true;S.nchecks=(S.nchecks||0)+1;
  AXF().forEach(F=>{const raw=S.ax[F.k],el=$('ax_fb_'+F.k),tv=(F.k[0]=='r'?C.r:C.u)[+F.k[1]];
   if(raw===undefined||raw===''){el.className='fb bad';el.textContent='Enter a value first.';all=false;return}
-  const ok=Math.abs(+raw-tv)<=0.01,hint=ok?'':axHint(F.k,+raw,C);if(!ok)all=false;el.className='fb '+(ok?'ok':'bad');el.textContent=ok?'Correct':hint;
+  const ok=Math.abs(+raw-tv)<=0.01,hint=ok?'':wrongMsg(raw,tv,axHint(F.k,+raw,C));if(!ok)all=false;el.className='fb '+(ok?'ok':'bad');el.textContent=ok?'Correct':hint;
   S.log.push({n:S.log.length+1,b:'Camera axes',item:F.q,you:raw,res:ok?'correct':'wrong',hint,world:wtxt()})});
  S.axOK=all;pill('axstate',all);save();renderLog()}
 function checkC(){const b=S.world.B[S.eb];if(!b)return;const key=S.eb+'|'+S.ec,st=S.cP[key]||{},R=cTruth(b,S.ec);let all=true;S.nchecks=(S.nchecks||0)+1;
  CFF().forEach(F=>{const raw=st[F.k],el=$('c_fb_'+F.k);
   if(raw===undefined||raw===''){el.className='fb bad';el.textContent='Enter a value first.';all=false;return}
-  const tv=R.t[F.k],ok=F.opts?raw==tv:(isFinite(tv)&&Math.abs(+raw-tv)<=(F.tol||0.01));const hint=ok?'':cHint(F.k,+raw,R);if(!ok)all=false;
+  const tv=R.t[F.k],ok=F.opts?raw==tv:(isFinite(tv)&&Math.abs(+raw-tv)<=(F.tol||0.01));const hint=ok?'':wrongMsg(raw,tv,cHint(F.k,+raw,R));if(!ok)all=false;
   el.className='fb '+(ok?'ok':'bad');el.textContent=ok?'Correct':hint;
   S.log.push({n:S.log.length+1,b:`${b.n} corner (${R.q.map(v=>r(v)).join(', ')})`,item:F.q,you:raw,res:ok?'correct':'wrong',hint,world:wtxt()})});
  if(all)S.cOK[key]=true;else delete S.cOK[key];pill('cstate',all);save();renderLog();renderMissions();drawEye()}
